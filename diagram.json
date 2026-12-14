@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": -68.6, "left": 314.4, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 264, "left": 283.2, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -70.8,
+      "left": 387.8,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -63.25,
+      "left": 345.6,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-ky-040", "id": "encoder1", "top": -103.9, "left": 8.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "encoder1:CLK", "uno:2", "green", [ "h0" ] ],
+    [ "encoder1:DT", "uno:3", "green", [ "h0" ] ],
+    [ "encoder1:GND", "uno:GND.2", "black", [ "h0" ] ],
+    [ "r1:1", "uno:5", "green", [ "v0" ] ],
+    [ "encoder1:VCC", "uno:5V", "red", [ "h0" ] ],
+    [ "led1:A", "bb1:9t.d", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:10t.d", "", [ "$bb" ] ],
+    [ "r1:1", "bb1:3t.a", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:9t.a", "", [ "$bb" ] ],
+    [ "led1:C", "uno:GND.3", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
